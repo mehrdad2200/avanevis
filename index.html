@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>آوانویس | تبدیل گفتار به متن، آفلاین</title>
+<meta name="description" content="تبدیل گفتار به متن روی خود دستگاه، آفلاین و خصوصی">
+<meta name="theme-color" content="#07060f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><div class="grid"></div></div>
+<div class="spot" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="brand">
+    <div class="logo"><b></b><b></b><b></b><b></b><b></b></div>
+    <div><strong>آوانویس</strong><small id="net">روی دستگاه تو</small></div>
+  </div>
+  <nav>
+    <button class="ic" id="installBtn" title="نصب برنامه" aria-label="نصب برنامه"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg><span>نصب</span></button>
+    <button class="ic" id="histBtn" title="تاریخچه" aria-label="تاریخچه"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4-1v5l4 2"/></svg></button>
+    <button class="ic" id="modelsBtn" title="مدل‌ها" aria-label="مدیریت مدل‌ها"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></button>
+    <button class="ic" id="themeBtn" title="حالت روشن / تیره" aria-label="تغییر پوسته"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>حرف بزن، <span class="grad">نوشته می‌شود</span></h1>
+    <p>تشخیص گفتار کاملاً روی خود دستگاه. صدای تو هیچ‌جا فرستاده نمی‌شود.</p>
+  </section>
+
+  <div class="langs">
+    <button class="chip" data-lang="fa">فارسی</button>
+    <button class="chip" data-lang="en">انگلیسی</button>
+    <button class="chip" data-lang="auto">تشخیص خودکار</button>
+    <button class="chip more" id="langBtn"><span id="langLabel">زبان‌های دیگر</span> ▾</button>
+  </div>
+
+  <section class="stage">
+    <div class="orbwrap">
+      <canvas id="viz" width="600" height="600" aria-hidden="true"></canvas>
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <button class="orb" id="mic" disabled aria-label="شروع ضبط">
+        <svg class="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21m-3.5 0h7"/></svg>
+        <svg class="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/></svg>
+      </button>
+    </div>
+    <div id="timer" class="timer">۰۰:۰۰</div>
+    <div id="status" class="status" role="status">در حال آماده‌سازی موتور…</div>
+    <div id="dl" class="dl" hidden><div class="dltop"><span id="dlText"></span><span id="dlNum"></span></div><div class="bar"><i id="dlBar"></i></div></div>
+    <div id="lid" class="lid" hidden></div>
+    <label class="drop" id="drop">
+      <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+      <span><b>فایل صوتی یا تصویری</b><small>انتخاب کن یا بکش و اینجا رها کن</small></span>
+      <input type="file" id="file" accept="audio/*,video/*" disabled>
+    </label>
+  </section>
+
+  <section class="card">
+    <div class="cardhead">
+      <h2>متن</h2>
+      <span id="count" class="count">۰ کلمه</span>
+      <div class="tools">
+        <button class="ic sm" id="smaller" title="کوچک‌تر" aria-label="قلم کوچک‌تر">الف−</button>
+        <button class="ic sm" id="bigger" title="بزرگ‌تر" aria-label="قلم بزرگ‌تر">الف+</button>
+      </div>
+    </div>
+    <video id="player" controls playsinline></video>
+    <div id="out" tabindex="0"></div>
+    <div class="actions">
+      <button class="act primary" id="copy">کپی متن</button>
+      <button class="act" id="share">اشتراک‌گذاری</button>
+      <button class="act" id="txt">فایل متنی</button>
+      <button class="act" id="srt">زیرنویس SRT</button>
+      <button class="act" id="save" hidden>ذخیره‌ی صدا</button>
+      <button class="act danger" id="clear">پاک کردن</button>
+    </div>
+  </section>
+
+  <footer>
+    ساخته‌شده بر پایه‌ی <a href="https://github.com/dkaraush/tinyasr" target="_blank" rel="noopener">tinyasr</a> از dkaraush ·
+    مجوز <a href="LICENSE" target="_blank">GPL-3.0</a> · قلم وزیرمتن
+  </footer>
+</main>
+
+<div class="shade" id="shade" hidden></div>
+
+<aside class="sheet" id="langSheet" hidden>
+  <div class="sheethead"><h3>انتخاب زبان</h3><button class="ic sm close" aria-label="بستن">✕</button></div>
+  <input type="search" id="langSearch" placeholder="جستجوی زبان…" autocomplete="off">
+  <div id="langList" class="list"></div>
+</aside>
+
+<aside class="sheet" id="histSheet" hidden>
+  <div class="sheethead"><h3>تاریخچه</h3><button class="ic sm close" aria-label="بستن">✕</button></div>
+  <div id="histList" class="list"></div>
+  <button class="act danger wide" id="histClear">پاک کردن تاریخچه</button>
+</aside>
+
+<aside class="sheet" id="modelSheet" hidden>
+  <div class="sheethead"><h3>مدل‌های ذخیره‌شده</h3><button class="ic sm close" aria-label="بستن">✕</button></div>
+  <p class="hint">هر مدل یک بار دانلود می‌شود و بعد بدون اینترنت کار می‌کند.</p>
+  <div id="modelList" class="list"></div>
+  <label class="act wide">وارد کردن فایل مدل (tzf.gz) از دستگاه<input type="file" id="importModel" hidden></label>
+</aside>
+
+<aside class="sheet" id="installSheet" hidden>
+  <div class="sheethead"><h3>نصب آوانویس</h3><button class="ic sm close" aria-label="بستن">✕</button></div>
+  <div class="hint">
+    <p><b>اندروید (کروم):</b> منوی ⋮ را باز کن و «Install app» یا «Add to Home screen» را بزن.</p>
+    <p><b>آیفون (Safari):</b> دکمه‌ی Share و بعد «Add to Home Screen».</p>
+    <p><b>کامپیوتر (Chrome یا Edge):</b> آیکون نصب کنار نوار آدرس را بزن.</p>
+  </div>
+</aside>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script src="models.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
